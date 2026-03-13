@@ -1,0 +1,85 @@
+body {
+  font-family: sans-serif; /* 設定一個通用的無襯線字體以提高可讀性 */
+  background-color: #f5acac; /* 為頁面加上淡淡的背景色 */
+  margin: 0;
+  padding: 20px;
+}
+
+/* Card 容器的基本樣式 */
+.card {
+  display: flex; /* 使用 Flexbox 佈局 */
+  width: 80%; /* 卡片寬度 */
+  max-width: 1200px; /* 設定最大寬度，避免在超大螢幕上過寬 */
+  min-height: 400px; /* 設定最小高度，讓卡片隨內容自動長高 */
+  margin: 30px auto; /* 讓卡片在頁面中水平置中 */
+  border: 1px solid #ddd; /* 加上邊框 */
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* 加上一些陰影增加立體感 */
+  overflow: hidden; /* 隱藏超出邊框的內容 */
+  background-color: #d3ac80; /* 卡片背景設為白色 */
+}
+
+/* 左邊區塊的樣式 */
+.left {
+  width: 30%; /* 佔據整個 .card 寬度的 30% */
+  background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Roasted_coffee_beans.jpg/1280px-Roasted_coffee_beans.jpg'); /* 設定背景圖片 */
+  background-size: cover; /* 讓圖片充滿整個 div，可能會裁切部分圖片 */
+  background-position: center; /* 將圖片置中顯示 */
+  background-repeat: no-repeat; /* 確保圖片不重複 */
+}
+
+/* 右邊區塊的樣式 */
+.right {
+  width: 70%; /* 佔據整個 .card 寬度的 70% */
+  padding: 20px 40px; /* 加上內距，讓內容不要貼著邊緣 */
+  box-sizing: border-box; /* 確保 padding 不會影響寬度計算 */
+}
+h2 {
+  margin: 10px 10px; 
+  color: #333; /* 設定標題顏色 */
+}
+
+/* --- 新增的列表按鈕樣式 --- */
+
+/* 移除連結的預設底線 */
+.right ul li a {
+  text-decoration: none;
+  display: inline-block; /* 讓連結區塊化，完整包覆按鈕範圍 */
+}
+
+/* 將 h3 設定為深咖啡色按鈕 */
+.right ul li h3 {
+  background-color: #4B3621; /* 深咖啡色 */
+  color: white; /* 文字白色 */
+  display: inline-block; /* 讓背景只包覆文字範圍，像個按鈕 */
+  padding: 8px 16px; /* 內距 */
+  border-radius: 5px; /* 圓角 */
+  margin: 5px 0;
+  cursor: pointer;
+}
+
+/* 定義左右抖動的動畫關鍵影格 */
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+/* 當滑鼠移到連結(包含h3)上時，h3 執行抖動動畫 */
+.right ul li a:hover h3 {
+  animation: shake 0.4s ease-in-out;
+}
+
+/* 預設隱藏說明內容 */
+.right ul li .info {
+  display: none;
+  color: #555;
+  padding-left: 10px;
+  border-left: 3px solid #ddd; /* 增加一條裝飾線 */
+}
+
+/* 當滑鼠移到連結上時，顯示緊接在後的 .info 內容 */
+.right ul li a:hover + .info {
+  display: block;
+}
